@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+  --rose: #ae7c7e;
+  --blush: #d4a3a5;
+  --dusty-rose: #b07e7d;
+  --deep-rose: #cf9b98;
+  --pink-clay: #cf9b98;
+  --paper: #5a3b3b;
+  --cream: #302122;
+  --ink: #f1e4dc;
+  --plum: #f2e8e2;
+  --muted: #d0b4aa;
+  --line: rgba(242, 232, 226, 0.2);
+  --serif-display: 'Cormorant Garamond', Georgia, serif;
+  --serif-body: 'Libre Baskerville', Georgia, serif;
+  --sans: 'Montserrat', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #9c6468 #302122;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #302122;
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid #302122;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b07e7d, #704247);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    linear-gradient(rgba(48, 33, 34, 0.76), rgba(48, 33, 34, 0.88)),
+    url('./assets/15.webp') center / cover fixed,
+    radial-gradient(ellipse at 8% 12%, rgba(174, 124, 126, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 92% 78%, rgba(141, 94, 94, 0.22), transparent 38rem),
+    radial-gradient(ellipse at 50% 50%, rgba(81, 52, 56, 0.28), transparent 60rem),
+    repeating-linear-gradient(3deg, rgba(255, 230, 219, 0.012) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(93deg, rgba(15, 8, 8, 0.04) 0 1px, transparent 1px 7px),
+    var(--cream);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
