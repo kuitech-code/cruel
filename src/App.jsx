@@ -61,6 +61,7 @@ function Header() {
 function FeedbackForm() {
   const [selectedSlug, setSelectedSlug] = useState(poems[0]?.slug ?? '')
   const [formError, setFormError] = useState('')
+  const [emailLink, setEmailLink] = useState('')
 
   function sendFeedback(event) {
     event.preventDefault()
@@ -78,10 +79,12 @@ function FeedbackForm() {
       `Hello! I’d like to share what I thought about “${poem.title}”.`,
       feedback,
       readerName ? `— ${readerName}` : '',
-    ].filter(Boolean).join('\n\n')
+    ].filter(Boolean).join('\r\n\r\n')
+    const mailtoUrl = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Thoughts on ${poem.title}`)}&body=${encodeURIComponent(body)}`
 
     setFormError('')
-    window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Thoughts on ${poem.title}`)}&body=${encodeURIComponent(body)}`
+    setEmailLink(mailtoUrl)
+    window.location.href = mailtoUrl
   }
 
   return (
@@ -115,6 +118,11 @@ function FeedbackForm() {
         </label>
         {formError && <p className="form-error" role="alert">{formError}</p>}
         <button className="button-primary" type="submit">Send by email <span aria-hidden="true">→</span></button>
+        {emailLink && (
+          <p className="feedback-status" role="status">
+            Your email draft is ready. If it did not open, <a href={emailLink}>open it here</a>.
+          </p>
+        )}
       </form>
     </section>
   )

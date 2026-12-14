@@ -886,6 +886,17 @@
   font-size: 11px;
 }
 
+.feedback-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.feedback-status a {
+  color: var(--deep-rose);
+}
+
 .site-footer {
   position: relative;
   isolation: isolate;
